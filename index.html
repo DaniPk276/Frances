@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Français Écriture">
+<meta name="description" content="Aprende francés B2–C1 escribiendo respuestas y traducciones reales.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./styles.css">
+<title>Français Écriture</title>
+</head>
+<body>
+<div id="app">
+<header class="topbar">
+  <div><span class="brand">FRANÇAIS ÉCRITURE</span><h1 id="pageTitle">Inicio</h1></div>
+  <button id="themeBtn" class="icon-btn" aria-label="Cambiar tema">◐</button>
+</header>
+
+<main>
+<section id="home" class="view active">
+  <article class="hero panel">
+    <span class="pill">B2–C1 · Escritura activa</span>
+    <h2>Aprende francés escribiendo de verdad</h2>
+    <p>Traduce, escribe y corrige tus errores con frases profesionales de hotelería de lujo.</p>
+    <button id="startToday" class="primary">Empezar sesión</button>
+  </article>
+  <div class="metrics">
+    <article class="panel metric"><strong id="dueMetric">0</strong><span>Pendientes</span></article>
+    <article class="panel metric"><strong id="streakMetric">0</strong><span>Racha</span></article>
+    <article class="panel metric"><strong id="masteredMetric">0</strong><span>Dominadas</span></article>
+  </div>
+  <article class="panel progress-card">
+    <div><span>Objetivo diario</span><strong><b id="todayMetric">0</b>/<b id="goalMetric">20</b></strong></div>
+    <div class="progress"><i id="dailyBar"></i></div>
+  </article>
+  <div class="section-title"><h2>Modos de práctica</h2></div>
+  <div class="mode-grid">
+    <button class="mode panel" data-mode="es-fr"><b>ES → FR</b><span>Escribe la frase en francés</span></button>
+    <button class="mode panel" data-mode="fr-es"><b>FR → ES</b><span>Traduce al español</span></button>
+    <button class="mode panel" data-mode="mixed"><b>Mixto</b><span>Alterna ambos sentidos</span></button>
+    <button class="mode panel" data-mode="dictation"><b>Dictado</b><span>Escucha y escribe en francés</span></button>
+  </div>
+</section>
+
+<section id="practice" class="view">
+  <div class="session-head">
+    <button id="exitSession" class="text-btn">Cerrar</button>
+    <span id="sessionCounter">1/10</span>
+    <button id="undoBtn" class="text-btn">Deshacer</button>
+  </div>
+  <div class="progress thin"><i id="sessionBar"></i></div>
+
+  <article class="exercise panel">
+    <div class="exercise-meta"><span id="levelBadge">B2</span><span id="categoryBadge">Recepción</span></div>
+    <p id="instruction" class="instruction">Escribe en francés</p>
+    <h2 id="promptText">Cargando…</h2>
+
+    <button id="listenBtn" class="secondary listen hidden">Escuchar frase</button>
+
+    <div class="accent-row" id="accentRow">
+      <button>à</button><button>â</button><button>ç</button><button>é</button><button>è</button><button>ê</button><button>ë</button><button>î</button><button>ï</button><button>ô</button><button>ù</button><button>û</button><button>ü</button><button>œ</button><button>’</button>
+    </div>
+
+    <textarea id="answerInput" rows="4" placeholder="Escribe aquí tu respuesta…" autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>
+
+    <div id="feedback" class="feedback hidden">
+      <div id="resultBadge" class="result-badge"></div>
+      <p><strong>Tu respuesta</strong></p>
+      <div id="userAnswer" class="answer-box"></div>
+      <p><strong>Respuesta recomendada</strong></p>
+      <div id="correctAnswer" class="answer-box correct"></div>
+      <p id="explanationText" class="explanation"></p>
+      <div id="missingWords" class="missing"></div>
+    </div>
+  </article>
+
+  <button id="checkBtn" class="primary full">Comprobar</button>
+  <div id="reviewButtons" class="review-grid hidden">
+    <button data-grade="again"><b>Repetir</b><span>Ahora</span></button>
+    <button data-grade="hard"><b>Difícil</b><span>1 día</span></button>
+    <button data-grade="good"><b>Bien</b><span>3 días</span></button>
+    <button data-grade="easy"><b>Fácil</b><span>7 días</span></button>
+  </div>
+</section>
+
+<section id="library" class="view">
+  <input id="search" class="search" placeholder="Buscar frases, categorías o palabras">
+  <div id="categoryFilters" class="filters"></div>
+  <div id="libraryList" class="library-list"></div>
+</section>
+
+<section id="stats" class="view">
+  <article class="panel big-stat"><span>Precisión global</span><strong id="accuracyStat">0%</strong></article>
+  <div class="metrics">
+    <article class="panel metric"><strong id="reviewedStat">0</strong><span>Ejercicios</span></article>
+    <article class="panel metric"><strong id="masteredStat">0</strong><span>Dominadas</span></article>
+    <article class="panel metric"><strong id="errorStat">0</strong><span>Errores</span></article>
+  </div>
+  <article class="panel chart-card"><h2>Últimos 7 días</h2><div id="weeklyChart" class="chart"></div></article>
+</section>
+
+<section id="settings" class="view">
+  <article class="panel settings">
+    <label>Objetivo diario<input id="goalInput" type="number" min="5" max="100" step="5"></label>
+    <label>Número de ejercicios por sesión<input id="sessionSizeInput" type="number" min="5" max="50" step="5"></label>
+    <label>Tolerancia de corrección
+      <select id="toleranceSelect">
+        <option value="strict">Estricta</option>
+        <option value="normal">Normal</option>
+        <option value="generous">Flexible</option>
+      </select>
+    </label>
+    <label>Velocidad de voz<input id="voiceRate" type="range" min="0.6" max="1.2" step="0.1"></label>
+    <button id="exportBtn" class="secondary">Exportar progreso</button>
+    <label class="secondary file-label">Importar progreso<input id="importFile" type="file" accept="application/json"></label>
+    <button id="resetBtn" class="danger">Borrar progreso</button>
+  </article>
+</section>
+</main>
+
+<nav class="bottom-nav">
+  <button data-view="home" class="active"><span>⌂</span>Inicio</button>
+  <button data-view="practice"><span>✎</span>Practicar</button>
+  <button data-view="library"><span>⌕</span>Biblioteca</button>
+  <button data-view="stats"><span>▥</span>Progreso</button>
+  <button data-view="settings"><span>⚙</span>Ajustes</button>
+</nav>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="./app.js" defer></script>
+</body>
+</html>
